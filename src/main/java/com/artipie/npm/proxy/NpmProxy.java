@@ -30,7 +30,7 @@ import com.artipie.npm.proxy.model.NpmPackage;
 import io.reactivex.Maybe;
 import io.vertx.reactivex.core.Vertx;
 import java.io.IOException;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 
@@ -122,7 +122,7 @@ public class NpmProxy {
             Maybe.defer(
                 () -> this.vertx.fileSystem().rxCreateTempFile("npm-asset-", ".tmp")
                     .flatMapMaybe(
-                        tmp -> this.remote.loadAsset(path, Paths.get(tmp)).flatMap(
+                        tmp -> this.remote.loadAsset(path, Path.of(tmp)).flatMap(
                             asset -> this.storage.save(asset)
                                 .andThen(Maybe.defer(() -> this.storage.getAsset(path)))
                                 .doOnTerminate(() -> this.vertx.fileSystem().rxDelete(tmp))

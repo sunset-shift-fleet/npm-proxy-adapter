@@ -49,6 +49,10 @@ SOFTWARE.
     <developerConnection>scm:git:git@github.com:artipie/npm-proxy-adapter.git</developerConnection>
     <url>https://github.com/artipie/npm-proxy-adapter</url>
   </scm>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>com.artipie</groupId>
